@@ -1,0 +1,100 @@
+make[2]: Entering directory '/home/aritrak/ATEOS/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/aritrak/ATEOS/scripts/config'
+time: target/linux/prereq#0.47#0.10#0.76
+make[1]: Entering directory '/home/aritrak/ATEOS'
+make[2]: Entering directory '/home/aritrak/ATEOS'
+make[2]: Entering directory '/home/aritrak/ATEOS'
+rm -rf /home/aritrak/ATEOS/staging_dir/target-mipsel_24kc_musl/root-ramips
+make[2]: Leaving directory '/home/aritrak/ATEOS'
++ mkdir -p /home/aritrak/ATEOS/staging_dir/target-mipsel_24kc_musl
++ cd /home/aritrak/ATEOS/staging_dir/target-mipsel_24kc_musl
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/stamp
+touch /home/aritrak/ATEOS/staging_dir/target-mipsel_24kc_musl/.prepared
+make[3]: Entering directory '/home/aritrak/ATEOS/target/linux'
+make[4]: Entering directory '/home/aritrak/ATEOS/target/linux/ramips'
+rm -f /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/localversion
+/home/aritrak/ATEOS/scripts/kconfig.pl  + /home/aritrak/ATEOS/target/linux/generic/config-6.12 /home/aritrak/ATEOS/target/linux/ramips/mt76x8/config-6.12 > /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target
+awk '/^(#[[:space:]]+)?CONFIG_KERNEL/{sub("CONFIG_KERNEL_","CONFIG_");print}' /home/aritrak/ATEOS/.config >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target
+echo "# CONFIG_KALLSYMS_EXTRA_PASS is not set" >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target
+echo "# CONFIG_KALLSYMS_ALL is not set" >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target
+echo "CONFIG_KALLSYMS_UNCOMPRESSED=y" >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target
+/home/aritrak/ATEOS/scripts/package-metadata.pl kconfig /home/aritrak/ATEOS/tmp/.packageinfo /home/aritrak/ATEOS/.config 6.12 > /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.override
+/home/aritrak/ATEOS/scripts/kconfig.pl 'm+' '+' /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.target /dev/null /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.override > /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set
+mv /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.old
+grep -v INITRAMFS /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.old > /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set
+echo 'CONFIG_INITRAMFS_SOURCE=""' >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set
+echo '# CONFIG_INITRAMFS_FORCE is not set' >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set
+echo "# CONFIG_INITRAMFS_PRESERVE_MTIME is not set" >> /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set
+rm -rf /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/modules
+cmp -s /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.prev || { cp /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config; cp /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.prev; }
+export MAKEFLAGS= ; [ -d /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/user_headers ] || make -C /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94 KCFLAGS="-fmacro-prefix-map=/home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl=target-mipsel_24kc_musl -fno-caller-saves " HOSTCFLAGS="-O2 -I/home/aritrak/ATEOS/staging_dir/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="mipsel-openwrt-linux-musl-" ARCH="mips" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Mon Jun 29 12:59:20 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/home/aritrak/ATEOS/staging_dir/host/lib" CONFIG_SHELL="bash" V=''  cmd_syscalls=  CC="mipsel-openwrt-linux-musl-gcc" KERNELRELEASE=6.12.94  INSTALL_HDR_PATH=/home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/user_headers headers_install
+grep '=[ym]' /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.config.set | LC_ALL=C sort | /home/aritrak/ATEOS/staging_dir/host/bin/mkhash md5 > /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.vermagic
+touch /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.configured
+rm -f /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/vmlinux /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/System.map
+make -C /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94 KCFLAGS="-fmacro-prefix-map=/home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl=target-mipsel_24kc_musl -fno-caller-saves " HOSTCFLAGS="-O2 -I/home/aritrak/ATEOS/staging_dir/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="mipsel-openwrt-linux-musl-" ARCH="mips" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Mon Jun 29 12:59:20 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/home/aritrak/ATEOS/staging_dir/host/lib" CONFIG_SHELL="bash" V=''  cmd_syscalls=  CC="mipsel-openwrt-linux-musl-gcc" KERNELRELEASE=6.12.94 all modules
+make[5]: Entering directory '/home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94'
+  SYNC    include/config/auto.conf.cmd
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  CC      lib/decompress.o
+  CC      lib/genalloc.o
+  CC [M]  fs/nls/nls_base.o
+  AR      lib/lib.a
+  CC [M]  drivers/usb/common/common.o
+  CC [M]  drivers/usb/core/usb.o
+  CC [M]  drivers/net/usb/cdc_ether.o
+  CC [M]  drivers/net/mii.o
+  CC [M]  drivers/usb/core/hub.o
+  AR      lib/built-in.a
+  CC [M]  drivers/usb/host/ehci-hcd.o
+  LD [M]  drivers/usb/common/usb-common.o
+  CC [M]  drivers/net/usb/rndis_host.o
+  CC [M]  drivers/net/usb/usbnet.o
+  CC [M]  drivers/usb/class/cdc-acm.o
+  CC [M]  drivers/usb/host/ehci-platform.o
+  CC [M]  drivers/usb/core/hcd.o
+  CC [M]  drivers/usb/host/ohci-hcd.o
+  CC [M]  drivers/usb/host/ohci-platform.o
+  CC [M]  drivers/usb/class/cdc-wdm.o
+  CC [M]  drivers/net/usb/cdc_ncm.o
+  CC [M]  drivers/net/usb/huawei_cdc_ncm.o
+  CC [M]  drivers/usb/core/urb.o
+  CC [M]  drivers/net/usb/r8153_ecm.o
+  CC [M]  drivers/usb/host/fsl-mph-dr-of.o
+  CC [M]  drivers/usb/host/ehci-fsl.o
+  CC [M]  drivers/usb/core/message.o
+  CC [M]  drivers/usb/serial/usb-serial.o
+  CC [M]  drivers/usb/core/driver.o
+  CC [M]  drivers/usb/serial/generic.o
+  CC [M]  drivers/usb/core/config.o
+  CC [M]  drivers/usb/serial/bus.o
+  CC [M]  drivers/usb/core/file.o
+  CC [M]  drivers/usb/core/buffer.o
+  CC [M]  drivers/usb/core/sysfs.o
+  CC [M]  drivers/usb/serial/option.o
+  CC [M]  drivers/usb/core/endpoint.o
+Terminated
+Terminated
+Terminated
+Terminated
+Terminated
+make: *** [/home/aritrak/ATEOS/include/toplevel.mk:233: world] Terminated
+make[10]: *** [scripts/Makefile.build:229: drivers/usb/core/file.o] Terminated
+make[2]: *** [target/Makefile:32: target/linux/compile] Terminated
+make[10]: *** [scripts/Makefile.build:229: drivers/usb/core/buffer.o] Terminated
+make[10]: *** [scripts/Makefile.build:229: drivers/usb/core/sysfs.o] Terminated
+make[10]: *** [scripts/Makefile.build:229: drivers/usb/core/endpoint.o] Terminated
+make[9]: *** [scripts/Makefile.build:466: drivers/usb/core] Terminated
+make[8]: *** [scripts/Makefile.build:466: drivers/usb] Terminated
+make[7]: *** [scripts/Makefile.build:466: drivers] Terminated
+make[6]: *** [/home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/Makefile:1959: .] Terminated
+make[5]: *** [Makefile:224: __sub-make] Terminated
+make[4]: *** [Makefile:23: /home/aritrak/ATEOS/build_dir/target-mipsel_24kc_musl/linux-ramips_mt76x8/linux-6.12.94/.modules] Terminated
+make[3]: *** [Makefile:12: compile] Terminated
+make[1]: *** [target/Makefile:25: /home/aritrak/ATEOS/staging_dir/target-mipsel_24kc_musl/stamp/.target_compile] Terminated
+make[10]: *** [scripts/Makefile.build:229: drivers/usb/serial/option.o] Terminated
+make[9]: *** [scripts/Makefile.build:466: drivers/mmc/core] Terminated
